@@ -1,0 +1,90 @@
+:root {
+    --logo-green: #82c341;
+    --logo-orange: #ff7300;
+    --dark-green: #1b4332;
+    --white: #ffffff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Montserrat', sans-serif; overflow-x: hidden; }
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+/* HEADER & NAVİGASYON */
+.main-header { background: var(--white); padding: 10px 0; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+.header-grid { display: flex; justify-content: space-between; align-items: center; }
+
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.main-logo { height: 60px; width: auto; }
+.brand-name { font-weight: 800; color: var(--dark-green); font-size: 20px; }
+.brand-sub { color: var(--logo-orange); letter-spacing: 1px; font-size: 14px; display: block; }
+
+/* Menü Toggle (BEYAZ KAREYİ YOK EDEN KISIM) */
+.nav-toggle { display: none; } /* O çirkin kareyi gizler */
+.nav-toggle-label { display: none; cursor: pointer; padding: 10px; }
+
+/* MASAÜSTÜ MENÜ */
+.nav-menu ul { display: flex; list-style: none; gap: 20px; align-items: center; }
+.nav-menu ul li a { text-decoration: none; color: var(--dark-green); font-weight: 700; transition: 0.3s; }
+.nav-menu ul li a:hover { color: var(--logo-orange); }
+
+.lang-switcher { display: flex; gap: 8px; align-items: center; }
+.lang-switcher img { width: 24px; height: auto; cursor: pointer; border-radius: 2px; }
+
+/* Görünürlük Ayarları (Çift Dil Sorununu Çözer) */
+.mobile-only { display: none; }
+.desktop-only { display: block; }
+
+/* HERO BÖLÜMÜ */
+.hero-image-container { width: 100%; height: 60vh; overflow: hidden; }
+.hero-image-container img { width: 100%; height: 100%; object-fit: cover; }
+.hero-content { padding: 40px 0; text-align: center; background: #fff; }
+.hero-content h1 { color: var(--dark-green); margin-bottom: 20px; font-size: 32px; }
+.hero-content p { color: #444; max-width: 900px; margin: 0 auto; line-height: 1.8; text-align: justify; }
+
+/* ODALAR */
+.rooms-section { background: var(--logo-green); padding: 80px 0; color: white; }
+.section-title { text-align: center; margin-bottom: 40px; font-size: 28px; }
+.rooms-wrapper { display: flex; gap: 30px; }
+.oda-konteyner { flex: 1; }
+.oda-kart { position: relative; height: 480px; border-radius: 20px; overflow: hidden; background: #000; box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+
+/* SLIDER & OVERLAY */
+.slider-images img { position: absolute; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: 0.8s; }
+.slider-images img.active { opacity: 1; }
+.slider-nav button { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.8); border: none; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; z-index: 30; font-size: 20px; }
+.prev-btn { left: 15px; } .next-btn { right: 15px; }
+
+.oda-on-bilgi { position: absolute; bottom: 0; left: 0; width: 100%; z-index: 15; text-align: center; }
+.oda-baslik { background: white; color: var(--dark-green); padding: 10px; font-weight: 800; display: inline-block; width: 100%; }
+.detay-ac-btn { background: var(--logo-orange); color: white; border: none; width: 100%; padding: 15px; cursor: pointer; font-weight: 700; text-transform: uppercase; }
+
+.oda-bilgi-overlay { position: absolute; top: -100%; left: 0; width: 100%; height: 100%; background: rgba(27, 67, 50, 0.92); color: white; padding: 40px; transition: 0.6s cubic-bezier(0.4, 0, 0.2, 1); z-index: 25; display: flex; flex-direction: column; justify-content: center; }
+.oda-bilgi-overlay.active { top: 0; }
+.ozellik-listesi { list-style: none; margin: 25px 0; }
+.ozellik-listesi li { margin-bottom: 12px; font-size: 16px; }
+.kapat-btn { background: var(--logo-orange); color: white; border: none; padding: 12px; border-radius: 50px; cursor: pointer; font-weight: 700; }
+
+/* MOBİL TASARIM (850px ALTI) */
+@media (max-width: 850px) {
+    .desktop-only { display: none; }
+    .mobile-only { display: block; }
+
+    .nav-toggle-label { display: block; }
+    .nav-toggle-label span, .nav-toggle-label span::before, .nav-toggle-label span::after { display: block; background: var(--dark-green); height: 3px; width: 25px; position: relative; transition: 0.3s; }
+    .nav-toggle-label span::before { content: ""; top: -8px; position: absolute; }
+    .nav-toggle-label span::after { content: ""; top: 8px; position: absolute; }
+
+    .nav-menu { position: fixed; top: 80px; left: 0; width: 100%; background: #fff; height: 0; overflow: hidden; transition: 0.4s; box-shadow: 0 10px 10px rgba(0,0,0,0.1); }
+    .nav-menu ul { flex-direction: column; padding: 20px; gap: 0; }
+    .nav-menu ul li { width: 100%; border-bottom: 1px solid #eee; }
+    .nav-menu ul li a { display: block; padding: 15px; text-align: center; font-size: 18px; }
+    
+    /* Hamburger Aktifken Menüyü Aç */
+    .nav-toggle:checked ~ .nav-menu { height: auto; padding-bottom: 20px; }
+
+    .hero-image-container { height: 40vh; }
+    .rooms-wrapper { flex-direction: column; }
+    .oda-kart { height: 420px; }
+}

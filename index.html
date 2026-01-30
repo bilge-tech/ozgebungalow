@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Özge Hotel Bungalow | Çıralı</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="main-header" id="anasayfa">
+    <div class="container header-grid">
+        <a href="#anasayfa" class="logo">
+            <img src="logo.png" alt="Özge Hotel Logo" class="main-logo">
+            <div class="logo-text">
+                <span class="brand-name">ÖZGE</span>
+                <span class="brand-sub">HOTEL BUNGALOW</span>
+            </div>
+        </a>
+
+        <input type="checkbox" id="nav-toggle" class="nav-toggle">
+        <label for="nav-toggle" class="nav-toggle-label">
+            <span></span>
+        </label>
+
+        <nav class="nav-menu">
+            <ul>
+                <li><a href="#anasayfa" class="active">Anasayfa</a></li>
+                <li><a href="#hakkimizda">Hakkımızda</a></li>
+                <li><a href="#odalarimiz">Odalarımız</a></li>
+                <li><a href="#galeri">Galeri</a></li>
+                <li><a href="#iletisim">İletişim</a></li>
+                
+                <li class="mobile-only">
+                    <div class="lang-switcher">
+                        <img src="https://flagcdn.com/w40/tr.png" alt="TR">
+                        <img src="https://flagcdn.com/w40/gb.png" alt="EN">
+                        <img src="https://flagcdn.com/w40/de.png" alt="DE">
+                        <img src="https://flagcdn.com/w40/ru.png" alt="RU">
+                    </div>
+                </li>
+            </ul>
+        </nav>
+        
+        <div class="desktop-only">
+            <div class="lang-switcher">
+                <img src="https://flagcdn.com/w40/tr.png" alt="TR">
+                <img src="https://flagcdn.com/w40/gb.png" alt="EN">
+                <img src="https://flagcdn.com/w40/de.png" alt="DE">
+                <img src="https://flagcdn.com/w40/ru.png" alt="RU">
+            </div>
+        </div>
+    </div>
+</header>
+
+<section id="hakkimizda" class="hero-section">
+    <div class="hero-image-container">
+        <img src="hakkimizda.jpg" alt="Özge Bungalow Doğa">
+    </div>
+    <div class="container">
+        <div class="hero-content">
+            <h1>Özge Bungalow'a Hoş Geldiniz</h1>
+            <p>Çıralı da bulunan Konaklama tesisimiz 2007 yılının mayıs ayında bitirilerek siz değerli müşterilerimizin hizmetine açılmıştır.
+
+Özge Hotel & Bungalow 6000 m2 yeşil arazi üzerine kurulan, yörenin ağaçları kullanılarak inşaa edilen 12 adet 30 m2 lik bağımsız bungalowlardan oluşmaktadır. Bungalowlarımızda 1 adet iki kişilik yatak ve bir adet çekyat bulunmaktadır. Ailece rahat ve sıhhatli bir şekilde konaklama imkanınız vardır.
+
+Bungalow odalarımızda Duş, Tuvalet ve Klima bulunmakta olup her türlü rahatınız için elimizden gelen yapılmıştır. Bu geniş yeşil alanda güneşlenebilir, ve çeşitli sporlar yapabilirsiniz. Sahilde şezlong ve şemsiye mevcuttur. Tesisimizde Kablosuz internet bağlantısı bulunmaktadır.
+
+Bundan eminizki burada, ben ve ailem ile geçireceğiniz her gün, sizlere unutulmayacak anılar bırakacak ve tekrar ve tekrar her sene, deniz kamlumbağlarının yaptığı gibi, buraya gelmekten başka çareniz olmayacak.
+
+Hepinize sıhhatli ve hoş günler dileği ile
+
+Osman Şahin ve Ailesi</p>
+        </div>
+    </div>
+</section>
+
+<section id="odalarimiz" class="rooms-section">
+    <div class="container">
+        <div class="section-title"><h2>Konaklama Seçenekleri</h2></div>
+        <div class="rooms-wrapper">
+            <div class="oda-konteyner">
+                <div class="oda-kart">
+                    <div class="oda-slider">
+                        <div class="slider-images">
+                            <img src="standart1.png" alt="S1" class="active">
+                            <img src="standart2.png" alt="S2">
+                        </div>
+                        <div class="slider-nav">
+                            <button class="prev-btn" onclick="moveSlider(this, -1)">&#10094;</button>
+                            <button class="next-btn" onclick="moveSlider(this, 1)">&#10095;</button>
+                        </div>
+                        <div class="oda-on-bilgi">
+                            <div class="oda-baslik">Standart Oda</div>
+                            <button class="detay-ac-btn" onclick="toggleOverlay(this)">Detaylı Bilgi</button>
+                        </div>
+                    </div>
+                    <div class="oda-bilgi-overlay">
+                        <h3>Oda Özellikleri</h3>
+                        <ul class="ozellik-listesi">
+                            <li><span>✔</span> 30 m2 Genişlik</li>
+                            <li><span>✔</span> Klima & Ücretsiz WiFi</li>
+                            <li><span>✔</span> 1 Adet Çift Kişilik Yatak</li>
+                            <li><span>✔</span> Bahçe İçerisinde</li>
+                        </ul>
+                        <button class="kapat-btn" onclick="toggleOverlay(this)">Kapat</button>
+                    </div>
+                </div>
+            </div>
+            <div class="oda-konteyner">
+                <div class="oda-kart">
+                    <div class="oda-slider">
+                        <div class="slider-images">
+                            <img src="ranza1.png" alt="A1" class="active">
+                            <img src="ranza2.png" alt="A2">
+                        </div>
+                        <div class="slider-nav">
+                            <button class="prev-btn" onclick="moveSlider(this, -1)">&#10094;</button>
+                            <button class="next-btn" onclick="moveSlider(this, 1)">&#10095;</button>
+                        </div>
+                        <div class="oda-on-bilgi">
+                            <div class="oda-baslik">Aile Odası</div>
+                            <button class="detay-ac-btn" onclick="toggleOverlay(this)">Detaylı Bilgi</button>
+                        </div>
+                    </div>
+                    <div class="oda-bilgi-overlay">
+                        <h3>Oda Özellikleri</h3>
+                        <ul class="ozellik-listesi">
+                            <li><span>✔</span> Geniş Aile Odası</li>
+                            <li><span>✔</span> 1 Çift Kişilik Yatak + Ranza</li>
+                            <li><span>✔</span> Klima & Ücretsiz WiFi</li>
+                            <li><span>✔</span> Sahilde Şemsiye</li>
+                        </ul>
+                        <button class="kapat-btn" onclick="toggleOverlay(this)">Kapat</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
